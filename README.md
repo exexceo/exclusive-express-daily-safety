@@ -9,7 +9,7 @@ Mobile-first web form matching the company PDF **Daily Employee Safety, Injury a
 - Hub: Cerritos | Union City | Other
 - Optional truck # / route
 - All four PDF acknowledgment checkboxes (required)
-- Lunch/meal break: took the required break, or short shift of 5 hours or less (no meal break required) + initials
+- Lunch/meal break: took the required break, or short shift of under 5 hours (no meal break required) + initials
 - Canvas signature pad (required; PNG attached to email)
 - Optional injury/concern report → email subject `[INJURY REPORT]` vs `[Daily Safety Ack]`
 - Company footer: Exclusive Express Inc., Cerritos address, phone, email
@@ -74,7 +74,7 @@ npx vercel --prod
 ## Email subject lines
 
 - Normal acknowledgment: `[Daily Safety Ack] {Name} — {Date} ({Hub})`
-- Short-shift lunch option (worked 5 hours or less): same `[Daily Safety Ack]` subject unless an injury/concern is also reported
+- Short-shift lunch option (worked under 5 hours): same `[Daily Safety Ack]` subject unless an injury/concern is also reported
 - With injury/concern toggle: `[INJURY REPORT] {Name} — {Date} ({Hub})`
 
 The signature is included as a PNG attachment (and embedded in the HTML via Content-ID when supported by the mail client).

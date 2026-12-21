@@ -15,7 +15,7 @@ export const LUNCH_BREAK_OPTIONS: ReadonlyArray<{
   },
   {
     value: LUNCH_BREAK_SHORT_SHIFT,
-    label: "No, I worked 5 hours or less. No meal break required.",
+    label: "No, I worked under 5 hours. No meal break required.",
   },
 ];
 

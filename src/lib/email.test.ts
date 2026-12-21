@@ -53,12 +53,12 @@ describe("submission email lunch/meal break", () => {
     const lunchRow = rows.find(([label]) => label === "Lunch/Meal break");
     assert.deepEqual(lunchRow, [
       "Lunch/Meal break",
-      "No, I worked 5 hours or less. No meal break required.",
+      "No, I worked under 5 hours. No meal break required.",
     ]);
 
     const email = buildSubmissionEmail(data);
-    assert.match(email.html, /No, I worked 5 hours or less\. No meal break required\./);
-    assert.match(email.text, /Lunch\/Meal break: No, I worked 5 hours or less\. No meal break required\./);
+    assert.match(email.html, /No, I worked under 5 hours\. No meal break required\./);
+    assert.match(email.text, /Lunch\/Meal break: No, I worked under 5 hours\. No meal break required\./);
     assert.doesNotMatch(email.html, /INJURY \/ CONCERN REPORT INCLUDED/);
     assert.equal(
       lunchBreakLabel("taken"),
