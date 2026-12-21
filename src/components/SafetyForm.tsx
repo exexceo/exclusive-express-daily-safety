@@ -2,6 +2,10 @@
 
 import { FormEvent, useMemo, useState, type ReactNode } from "react";
 import SignaturePad from "@/components/SignaturePad";
+import {
+  LUNCH_BREAK_OPTIONS,
+  type LunchBreakStatus,
+} from "@/lib/lunch";
 import { nowPacificTimeInput, todayPacificDateInput } from "@/lib/time";
 import type { Hub } from "@/lib/validation";
 
@@ -39,7 +43,9 @@ export default function SafetyForm() {
     false,
     false,
   ]);
-  const [lunchBreakTaken, setLunchBreakTaken] = useState(false);
+  const [lunchBreakStatus, setLunchBreakStatus] = useState<LunchBreakStatus | "">(
+    "",
+  );
   const [lunchInitials, setLunchInitials] = useState("");
   const [injuryReport, setInjuryReport] = useState(false);
   const [injuryDescription, setInjuryDescription] = useState("");
@@ -67,8 +73,8 @@ export default function SafetyForm() {
     if (!acks.every(Boolean)) {
       return "Please confirm all four acknowledgment points.";
     }
-    if (!lunchBreakTaken) {
-      return "Please confirm that you took your lunch/meal break.";
+    if (!lunchBreakStatus) {
+      return "Please select a lunch/meal break option.";
     }
     if (!lunchInitials.trim()) {
       return "Lunch/meal break initials are required.";
@@ -108,7 +114,7 @@ export default function SafetyForm() {
           ack2: acks[1],
           ack3: acks[2],
           ack4: acks[3],
-          lunchBreakTaken,
+          lunchBreakStatus,
           lunchInitials: lunchInitials.trim(),
           injuryReport,
           injuryDescription: injuryDescription.trim() || undefined,
@@ -287,17 +293,26 @@ export default function SafetyForm() {
         <h2 className="border-b border-[var(--border)] pb-2 text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
           Lunch / meal break
         </h2>
-        <label className="flex gap-3 rounded-md border border-[var(--border)] bg-[#fafbfc] p-3 text-sm">
-          <input
-            type="checkbox"
-            checked={lunchBreakTaken}
-            onChange={(e) => setLunchBreakTaken(e.target.checked)}
-            disabled={disabled}
-            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
-            required
-          />
-          <span>Yes, I did take my Lunch/Meal break as required.</span>
-        </label>
+        <fieldset className="space-y-3" disabled={disabled}>
+          <legend className="sr-only">Lunch / meal break option</legend>
+          {LUNCH_BREAK_OPTIONS.map((option) => (
+            <label
+              key={option.value}
+              className="flex gap-3 rounded-md border border-[var(--border)] bg-[#fafbfc] p-3 text-sm"
+            >
+              <input
+                type="checkbox"
+                checked={lunchBreakStatus === option.value}
+                onChange={(e) =>
+                  setLunchBreakStatus(e.target.checked ? option.value : "")
+                }
+                disabled={disabled}
+                className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--accent)]"
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
         <Field label="Initials" required>
           <input
             type="text"

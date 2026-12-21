@@ -1,3 +1,8 @@
+import {
+  isLunchBreakStatus,
+  type LunchBreakStatus,
+} from "@/lib/lunch";
+
 export type Hub = "Cerritos" | "Union City" | "Other";
 
 export type SafetyFormPayload = {
@@ -11,7 +16,7 @@ export type SafetyFormPayload = {
   ack2: boolean;
   ack3: boolean;
   ack4: boolean;
-  lunchBreakTaken: boolean;
+  lunchBreakStatus: LunchBreakStatus;
   lunchInitials: string;
   injuryReport: boolean;
   injuryDescription?: string;
@@ -52,8 +57,8 @@ export function validatePayload(body: unknown): {
   if (!bool(b.ack1) || !bool(b.ack2) || !bool(b.ack3) || !bool(b.ack4)) {
     return { ok: false, error: "All four acknowledgment points must be confirmed." };
   }
-  if (!bool(b.lunchBreakTaken)) {
-    return { ok: false, error: "You must confirm that you took your lunch/meal break." };
+  if (!isLunchBreakStatus(b.lunchBreakStatus)) {
+    return { ok: false, error: "Please select a lunch/meal break option." };
   }
   if (!lunchInitials) {
     return { ok: false, error: "Lunch/meal break initials are required." };
@@ -84,7 +89,7 @@ export function validatePayload(body: unknown): {
       ack2: true,
       ack3: true,
       ack4: true,
-      lunchBreakTaken: true,
+      lunchBreakStatus: b.lunchBreakStatus,
       lunchInitials,
       injuryReport,
       injuryDescription: injuryReport ? injuryDescription : undefined,
