@@ -383,7 +383,7 @@ export default function SafetyForm() {
           I affirm that the information provided above is true and accurate to
           the best of my knowledge.
         </p>
-        <Field label="Employee Signature" required>
+        <Field label="Employee Signature" required asLabel={false}>
           <SignaturePad onChange={setSignatureDataUrl} disabled={disabled} />
         </Field>
         <Field label="Time Signed (Pacific)" required>
@@ -423,14 +423,17 @@ function Field({
   required,
   hint,
   children,
+  asLabel = true,
 }: {
   label: string;
   required?: boolean;
   hint?: string;
   children: ReactNode;
+  asLabel?: boolean;
 }) {
+  const Wrapper = asLabel ? "label" : "div";
   return (
-    <label className="block space-y-1.5">
+    <Wrapper className="block space-y-1.5">
       <span className="flex items-baseline justify-between gap-2 text-sm font-medium text-[var(--ink)]">
         <span>
           {label}
@@ -441,6 +444,6 @@ function Field({
         ) : null}
       </span>
       {children}
-    </label>
+    </Wrapper>
   );
 }
